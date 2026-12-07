@@ -1,0 +1,314 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import ParticipatingOrgs from "../../components/events/ParticipatingOrgs.astro";
+import ContactCta from "../../components/layout/ContactCta.astro";
+import { getEvent } from "../../content/events";
+import { routes } from "../../config/site";
+import { withBase } from "../../lib/paths";
+
+const event = getEvent("november-2026")!;
+const sessions = event.sessions ?? [];
+const cover = event.images[0];
+
+/** Split a story paragraph into text and [label](href) link parts. */
+type Part = { text: string } | { label: string; href: string };
+function toParts(paragraph: string): Part[] {
+  const parts: Part[] = [];
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  for (const match of paragraph.matchAll(pattern)) {
+    if (match.index! > last) parts.push({ text: paragraph.slice(last, match.index) });
+    const href = match[2];
+    parts.push({ label: match[1], href: href.startsWith("/") ? withBase(href) : href });
+    last = match.index! + match[0].length;
+  }
+  if (last < paragraph.length) parts.push({ text: paragraph.slice(last) });
+  return parts;
+}
+
+const story = (event.story ?? []).map(toParts);
+---
+
+<BaseLayout title="2026 Exchange: Mars Hill University recap" description={event.summary}>
+  <section class="section recap-hero">
+    <div class="container recap-hero__grid">
+      <div class="recap-hero__copy">
+        <p class="eyebrow">Event recap · {event.dateLabel}</p>
+        <h1>2026 Exchange at Mars Hill University</h1>
+        <p class="recap-hero__meta">{event.location}</p>
+        <p class="recap-hero__summary muted">{event.summary}</p>
+        <div class="recap-hero__actions">
+          <Button href="#program">Read the program</Button>
+          <Button href={routes.contest} variant="secondary">2027 Student AI Innovator Award</Button>
+        </div>
+      </div>
+      {
+        cover && (
+          <figure class="recap-hero__photo">
+            <img src={cover.src} alt={cover.alt} width="560" height="420" />
+            <figcaption>{cover.caption ?? event.title}</figcaption>
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--tight recap-story">
+    <div class="container">
+      <div class="recap-prose">
+        {
+          story.map((parts) => (
+            <p>
+              {parts.map((part) =>
+                "href" in part ? (
+                  <a
+                    href={part.href}
+                    target={/^https?:/.test(part.href) ? "_blank" : undefined}
+                    rel={/^https?:/.test(part.href) ? "noopener noreferrer" : undefined}
+                  >
+                    {part.label}
+                  </a>
+                ) : (
+                  part.text
+                ),
+              )}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Photo carousel goes here (workstream 4), between the story and the program. */}
+
+  <section class="section section--tight recap-program" id="program">
+    <div class="container">
+      <div class="recap-program__head">
+        <p class="eyebrow">Program</p>
+        <h2>How the day went</h2>
+        <p class="muted">A summary of each session, in order.</p>
+      </div>
+
+      <ol class="recap-posts">
+        {
+          sessions.map((session) => (
+            <li class="recap-post" id={session.id}>
+              <p class="recap-post__time">{session.time}</p>
+              <h3>{session.title}</h3>
+              {session.leads && <p class="recap-post__leads">{session.leads}</p>}
+              {session.detail && <p class="recap-post__detail">{session.detail}</p>}
+              {session.topics && session.topics.length > 0 && (
+                <ul class="recap-post__topics">
+                  {session.topics.map((topic) => (
+                    <li>{topic}</li>
+                  ))}
+                </ul>
+              )}
+              {session.link && (
+                <a
+                  class="recap-post__link"
+                  href={session.link.href}
+                  target={/^https?:/.test(session.link.href) ? "_blank" : undefined}
+                  rel={/^https?:/.test(session.link.href) ? "noopener noreferrer" : undefined}
+                >
+                  {session.link.label} →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    event.participatingOrgs && event.participatingOrgs.length > 0 && (
+      <ParticipatingOrgs
+        orgs={event.participatingOrgs}
+        heading="Participating organizations"
+        lede="Host campus, sponsoring institutions, and partners for the November Exchange."
+      />
+    )
+  }
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .recap-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    align-items: center;
+  }
+
+  .recap-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: 0.4rem 0 0.75rem;
+    max-width: 16ch;
+    line-height: 1.12;
+  }
+
+  .recap-hero__meta {
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .recap-hero__summary {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .recap-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .recap-hero__photo {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+    background: color-mix(in srgb, var(--green-light) 35%, white);
+  }
+
+  .recap-hero__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 18rem;
+    object-fit: cover;
+  }
+
+  .recap-hero__photo figcaption {
+    padding: 0.6rem 0.85rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--cream) 80%, white);
+  }
+
+  .recap-prose {
+    max-width: 42rem;
+    display: grid;
+    gap: 1.1rem;
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .recap-prose p {
+    margin: 0;
+  }
+
+  .recap-prose p:first-child {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.5;
+  }
+
+  .recap-prose a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .recap-program {
+    background: color-mix(in srgb, var(--cream) 70%, white);
+  }
+
+  .recap-program__head {
+    margin-bottom: 1.5rem;
+    max-width: 40rem;
+  }
+
+  .recap-program__head h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+    margin: 0.3rem 0 0.5rem;
+  }
+
+  .recap-posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 42rem;
+  }
+
+  .recap-post {
+    padding: 1.5rem 0;
+    scroll-margin-top: 5rem;
+  }
+
+  .recap-post:first-child {
+    padding-top: 0;
+  }
+
+  .recap-post + .recap-post {
+    border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+
+  .recap-post__time {
+    margin: 0 0 0.3rem;
+    color: var(--green-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recap-post h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .recap-post__leads {
+    margin: 0.35rem 0 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .recap-post__detail {
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .recap-post__topics {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.25rem;
+    color: var(--muted);
+  }
+
+  .recap-post__link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .recap-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .recap-hero__photo img {
+      max-height: 16rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .recap-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .recap-hero__actions :global(.btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

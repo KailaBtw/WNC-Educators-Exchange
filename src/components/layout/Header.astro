@@ -13,6 +13,7 @@ const links = [
   { href: routes.home, label: "Home" },
   { href: routes.contest, label: "2027 Award" },
   { href: routes.awards, label: "Past Winners" },
+  { href: routes.november, label: "2026 Exchange" },
   { href: routes.events, label: "Events" },
   { href: routes.issues, label: "Issues" },
   { href: routes.schools, label: "Schools" },
@@ -23,6 +24,8 @@ const links = [
 
 function isActive(href: string) {
   if (href === "/") return localPath === "/" || localPath === "";
+  // The 2026 Exchange recap lives under /events but has its own nav item.
+  if (href === routes.events && localPath.startsWith(routes.november)) return false;
   return localPath.startsWith(href);
 }
 ---
@@ -145,7 +148,7 @@ function isActive(href: string) {
     background: color-mix(in srgb, var(--purple) 82%, var(--ink));
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1040px) {
     .site-header__inner {
       flex-wrap: wrap;
       padding-block: 0.75rem;

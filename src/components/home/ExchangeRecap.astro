@@ -1,0 +1,174 @@
+---
+import Button from "../ui/Button.astro";
+import { getEvent } from "../../content/events";
+import { routes } from "../../config/site";
+import { withBase } from "../../lib/paths";
+
+const event = getEvent("november-2026")!;
+const cover = event.images[0];
+const highlightIds = ["issues-context", "sherlock", "scapin", "contest"];
+const highlights = highlightIds
+  .map((id) => event.sessions?.find((s) => s.id === id))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+---
+
+<section class="section exchange-recap" id="recap">
+  <div class="container">
+    <div class="exchange-recap__top">
+      <div class="exchange-recap__copy" data-reveal>
+        <p class="eyebrow">Event recap · {event.dateLabel}</p>
+        <h2>2026 Exchange at Mars Hill University</h2>
+        <p class="exchange-recap__where">{event.location}</p>
+        <p class="exchange-recap__summary">{event.summary}</p>
+        <div class="exchange-recap__actions">
+          <Button href={routes.november}>Read the recap</Button>
+        </div>
+      </div>
+
+      {
+        cover && (
+          <a
+            class="exchange-recap__photo"
+            href={withBase(routes.november)}
+            tabindex="-1"
+            aria-hidden="true"
+            data-reveal
+            data-reveal-delay="0.08"
+          >
+            <img src={cover.src} alt="" width="640" height="440" loading="lazy" />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="exchange-recap__program" data-reveal data-reveal-y="18">
+      <p class="exchange-recap__program-label">From the program</p>
+      <ul class="exchange-recap__list">
+        {
+          highlights.map((session) => (
+            <li>
+              <span class="exchange-recap__time">{session.time}</span>
+              <span class="exchange-recap__title">{session.title}</span>
+              {session.leads && <span class="exchange-recap__leads">{session.leads}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exchange-recap__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2.75rem);
+    align-items: center;
+  }
+
+  .exchange-recap h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0.35rem 0 0.5rem;
+    max-width: 18ch;
+  }
+
+  .exchange-recap__where {
+    margin: 0 0 0.85rem;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .exchange-recap__summary {
+    margin: 0 0 1.35rem;
+    max-width: 36rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .exchange-recap__photo {
+    display: block;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+    background: color-mix(in srgb, var(--green-light) 35%, white);
+  }
+
+  .exchange-recap__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+  }
+
+  .exchange-recap__program {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+
+  .exchange-recap__program-label {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .exchange-recap__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .exchange-recap__list li {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .exchange-recap__time {
+    color: var(--green-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exchange-recap__title {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .exchange-recap__leads {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 860px) {
+    .exchange-recap__top {
+      grid-template-columns: 1fr;
+    }
+
+    .exchange-recap__photo {
+      order: -1;
+    }
+
+    .exchange-recap__photo img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .exchange-recap__list {
+      grid-template-columns: 1fr;
+    }
+
+    .exchange-recap__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

@@ -8,8 +8,9 @@ import { routes } from "../../config/site";
 import { withBase } from "../../lib/paths";
 
 export function getStaticPaths() {
+  // November 2026 has its own recap page: src/pages/events/november-2026.astro
   return events
-    .filter((event) => event.status === "past")
+    .filter((event) => event.status === "past" && event.slug !== "november-2026")
     .map((event) => ({
       params: { slug: event.slug },
     }));
@@ -24,7 +25,6 @@ if (!event) {
 
 const sessions = event.sessions ?? [];
 const program = event.program ?? [];
-const isNovember = event.slug === "november-2026";
 ---
 
 <BaseLayout title={event.title} description={event.summary}>
@@ -39,8 +39,7 @@ const isNovember = event.slug === "november-2026";
         </p>
         <p class="event-hero__summary muted">{event.summary}</p>
         <div class="event-hero__actions">
-          {isNovember && <Button href={routes.contest}>2027 Student AI Innovator Award</Button>}
-          <Button href={routes.events} variant="secondary">All events</Button>
+          <Button href={routes.events}>All events</Button>
         </div>
       </div>
       {
@@ -107,12 +106,8 @@ const isNovember = event.slug === "november-2026";
     event.participatingOrgs && event.participatingOrgs.length > 0 && (
       <ParticipatingOrgs
         orgs={event.participatingOrgs}
-        heading={isNovember ? "Participating organizations" : "Sponsor organizations"}
-        lede={
-          isNovember
-            ? "Host campus, sponsoring institutions, and partners for the November Exchange."
-            : "Campuses and partners from the January gathering mailing list."
-        }
+        heading="Sponsor organizations"
+        lede="Campuses and partners from the January gathering mailing list."
       />
     )
   }

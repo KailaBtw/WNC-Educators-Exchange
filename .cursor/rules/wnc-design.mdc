@@ -8,9 +8,10 @@ alwaysApply: true
 ## Layout & hierarchy
 
 - One job per section: one headline, one short supporting sentence, one primary action.
-- **Award-first home:** the 2027 Student AI Innovator Award leads (hero + spotlight), then 2026 winners, Issues/Schools, recent gatherings, About, Contact.
-- Home/events gatherings block: **full-width latest recap** first, **earlier gatherings below** in a 2-up grid (1-up on mobile)—no equal 3-card grids.
-- Steer users to dedicated pages for deep content: `/contest` for award guidelines, `/events/[slug]` for recaps.
+- **Award-first home:** the 2027 Student AI Innovator Award leads (hero + spotlight), then the **2026 Exchange recap** section, then 2026 winners, Issues/Schools, earlier gatherings, About, Contact.
+- The Nov 13 recap lives at `/events/november-2026` (nav label "2026 Exchange"): blog-style story, then the program as plain posts. The photo carousel goes between the story and the program.
+- Earlier gatherings (home and `/events`): 2-up grid (1-up on mobile), no equal 3-card grids.
+- Steer users to dedicated pages for deep content: `/contest` for award guidelines, `/events/november-2026` for the recap, `/events/[slug]` for older gatherings.
 
 ## Awards
 

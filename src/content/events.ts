@@ -30,6 +30,11 @@ export type EventItem = {
   bannerSrc?: string;
   /** Simple bullet program (past events / fallback). */
   program?: string[];
+  /**
+   * Blog-style narrative paragraphs for a recap page.
+   * Supports inline links written as [label](/root-path or https://url).
+   */
+  story?: string[];
   /** Structured program (session title + speakers) for recap pages. */
   sessions?: ProgramSession[];
   /** Participating / sponsor organizations for logo strip. */
@@ -57,6 +62,12 @@ const eventsRaw: EventItem[] = [
     summary:
       "Educators from across Western North Carolina met at Mars Hill University to compare what their campuses are doing with AI. The program also introduced the 2027 Student AI Innovator Award.",
     location: "Student Center · Mars Hill University",
+    story: [
+      "The November 2026 WNC Educators’ Exchange began on a cold, foggy morning at Mars Hill University. The fog made a beautiful backdrop against the Appalachian Mountains. Mars Hill sits in a valley surrounded by tall mountains, so everyone had a wonderful view of what this area has to offer.",
+      "The event was on the top floor of the Mars Hill Student Center, a new student union building that also houses student services, such as financial aid, along its main corridors.",
+      "Spirits were high from the start, with coffee, snacks, and time to network. Many of the educators had been at earlier events, so it was useful to hear what other people have put in place since the last meeting.",
+      "That is the point of the Exchange: to open up discussion and support collaboration, including the [2027 Student AI Innovator Award](/contest).",
+    ],
     participatingOrgs: novemberParticipatingOrgs,
     images: [
       {
@@ -85,6 +96,8 @@ const eventsRaw: EventItem[] = [
         title: "Welcome",
         blurb: "Host welcome and opening remarks",
         leads: "Chris Cain and Mars Hill Leadership · Bill Sederburg",
+        detail:
+          "Chris Cain and Mars Hill leadership welcomed the group, and Bill Sederburg gave opening remarks.",
       },
       {
         id: "issues-context",
@@ -93,7 +106,7 @@ const eventsRaw: EventItem[] = [
         blurb: "Survey snapshot and regional context",
         leads: "Jonathan Wade",
         detail:
-          "Pre-survey summary of issues; discussion of challenges; demonstration of avatars; discussion of agentic course completion. Introduction of table topics and resources from hosts, sponsors, and speakers.",
+          "Jonathan Wade shared a summary of the pre-survey on issues in AI and education, then led a discussion of the challenges it raised. The session included a demonstration of avatars and a discussion of agentic course completion. It also introduced the table topics and the resources offered by hosts, sponsors, and speakers.",
       },
       {
         id: "campus-intros",
@@ -102,7 +115,7 @@ const eventsRaw: EventItem[] = [
         blurb: "Campus share-outs",
         leads: "Chris Cain",
         detail:
-          "Facilitated campus share-outs. Invited institutions and lead representatives introduced their current AI work.",
+          "Chris Cain facilitated campus share-outs. Invited institutions and their lead representatives introduced their current AI work.",
       },
       {
         id: "sherlock",
@@ -112,7 +125,7 @@ const eventsRaw: EventItem[] = [
         blurb: "Keynote on learning with AI",
         leads: "Dr. John Sherlock, Professor, Western Carolina University",
         detail:
-          "International work on AI, learning, pedagogy, and human development, including an EDUCAUSE / Dell faculty cohort on teaching and learning with AI.",
+          "Dr. Sherlock drew on international work on AI, learning, pedagogy, and human development, including an EDUCAUSE / Dell faculty cohort on teaching and learning with AI.",
         link: {
           href: "https://members.educause.edu/john-sherlock",
           label: "John Sherlock · EDUCAUSE profile",
@@ -124,7 +137,8 @@ const eventsRaw: EventItem[] = [
         title: "Lunch Conversations",
         blurb: "Table topics during lunch",
         leads: "Ian Selig",
-        detail: "Table conversations during lunch, each table working from a printed topic.",
+        detail:
+          "Ian Selig led table conversations over lunch, with each table working from a printed topic. The topics were:",
         topics: novemberTableTopics,
       },
       {
@@ -133,6 +147,7 @@ const eventsRaw: EventItem[] = [
         title: "Answers to Evidence: Assessment in the Age of AI",
         blurb: "Rethinking assessment with AI",
         leads: "Tim Scapin, Haywood Community College",
+        detail: "Tim Scapin of Haywood Community College spoke on assessment in the age of AI.",
       },
       {
         id: "bring-together",
@@ -140,6 +155,7 @@ const eventsRaw: EventItem[] = [
         title: "Bringing Together the Day",
         blurb: "Synthesis of what we heard",
         leads: "Jonathan Wade",
+        detail: "Jonathan Wade pulled together what the group had heard over the course of the day.",
       },
       {
         id: "contest",
@@ -157,6 +173,7 @@ const eventsRaw: EventItem[] = [
         title: "Wrap-Up and Next Steps",
         blurb: "Closing and what comes next",
         leads: "Bill Sederburg",
+        detail: "Bill Sederburg closed the day and covered next steps.",
       },
     ],
   },
