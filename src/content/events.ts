@@ -1,5 +1,4 @@
 import { withBase } from "../lib/paths";
-import { site } from "./site";
 import {
   januarySponsorOrgs,
   novemberParticipatingOrgs,
@@ -18,36 +17,6 @@ export type ProgramSession = {
   link?: { href: string; label: string };
 };
 
-export type VenueInfo = {
-  building: string;
-  campus: string;
-  coordinates: string;
-  city: string;
-  state: string;
-  zip: string;
-  mapsUrl: string;
-  mapsLabel: string;
-  image: string;
-  imageAlt: string;
-  greeterNote: string;
-};
-
-/** Mars Hill Student Center — Nov 13 Exchange + competition venue. */
-export const marsHillVenue: VenueInfo = {
-  building: "Student Center",
-  campus: "Mars Hill University",
-  coordinates: "35.826532, -82.550731",
-  city: "Mars Hill, North Carolina",
-  state: "North Carolina",
-  zip: "28754",
-  mapsUrl: "https://maps.app.goo.gl/sCA4azXvmTSXiAv1A",
-  mapsLabel: "maps.app.goo.gl",
-  image: "/images/venues/mars-hill-student-center.jpg",
-  imageAlt: "Mars Hill University Student Center exterior",
-  greeterNote:
-    "Students will be on site to direct you to parking and welcome you to the building.",
-};
-
 export type EventItem = {
   slug: string;
   title: string;
@@ -56,22 +25,13 @@ export type EventItem = {
   status: "upcoming" | "past";
   summary: string;
   location?: string;
-  /** Structured venue for location cards / directions. */
-  venue?: VenueInfo;
-  /** Day timing for meta lines, e.g. Registration 9:00 am · Program 9:30 am–3:00 pm */
-  hoursLabel?: string;
-  /** Cost note for meta lines, e.g. Free */
-  costLabel?: string;
-  registerUrl?: string;
   images: { src: string; alt: string; caption?: string; subtitle?: string }[];
   /** Optional modal / hero banner override (defaults to first gallery image). */
   bannerSrc?: string;
   /** Simple bullet program (past events / fallback). */
   program?: string[];
-  /** Structured schedule for interactive timeline. */
+  /** Structured program (session title + speakers) for recap pages. */
   sessions?: ProgramSession[];
-  /** Prep notes shown on the upcoming event page. */
-  beforeEvent?: string[];
   /** Participating / sponsor organizations for logo strip. */
   participatingOrgs?: PartnerOrg[];
 };
@@ -91,21 +51,13 @@ const eventsRaw: EventItem[] = [
   {
     slug: "november-2026",
     title: "Western North Carolina AI Educators’ Exchange",
-    category: "Exchange",
-    dateLabel: "Friday, November 13, 2026",
-    status: "upcoming",
+    category: "Past Event",
+    dateLabel: "November 13, 2026",
+    status: "past",
     summary:
-      "Educators from across Western North Carolina will meet at Mars Hill to compare what they’re doing with AI and decide what comes next.",
-    location: "Student Center · Mars Hill University · Enrollment limited",
-    venue: marsHillVenue,
-    hoursLabel: "Registration 9:00 am · Program 9:30 am–3:00 pm",
-    costLabel: "Free",
-    registerUrl: site.registerUrl,
+      "Educators from across Western North Carolina met at Mars Hill University to compare what their campuses are doing with AI. The program also introduced the 2027 Student AI Innovator Award.",
+    location: "Student Center · Mars Hill University",
     participatingOrgs: novemberParticipatingOrgs,
-    beforeEvent: [
-      "Survey to all participants (based on last year’s instrument).",
-      "New survey to campus leads about infrastructure, institutional policies, and resources—so campus introductions can stay focused.",
-    ],
     images: [
       {
         src: "/images/events/archive/brain-04.jpg",
@@ -127,13 +79,6 @@ const eventsRaw: EventItem[] = [
       },
     ],
     sessions: [
-      {
-        id: "registration",
-        time: "9:00 am",
-        title: "Registration and Networking",
-        blurb: "Check in, grab coffee, and meet colleagues",
-        detail: "Doors open for check-in and informal networking before the program starts.",
-      },
       {
         id: "welcome",
         time: "9:30 – 10:00 am",
@@ -157,7 +102,7 @@ const eventsRaw: EventItem[] = [
         blurb: "Campus share-outs",
         leads: "Chris Cain",
         detail:
-          "Facilitated campus share-outs. Invited institutions and lead representatives introduce current AI work—streamlined when campus leads complete the infrastructure / policy / resources survey.",
+          "Facilitated campus share-outs. Invited institutions and lead representatives introduced their current AI work.",
       },
       {
         id: "sherlock",
@@ -167,7 +112,7 @@ const eventsRaw: EventItem[] = [
         blurb: "Keynote on learning with AI",
         leads: "Dr. John Sherlock, Professor, Western Carolina University",
         detail:
-          "International work on AI, learning, pedagogy, and human development—including an EDUCAUSE / Dell faculty cohort on teaching and learning with AI.",
+          "International work on AI, learning, pedagogy, and human development, including an EDUCAUSE / Dell faculty cohort on teaching and learning with AI.",
         link: {
           href: "https://members.educause.edu/john-sherlock",
           label: "John Sherlock · EDUCAUSE profile",
@@ -179,7 +124,7 @@ const eventsRaw: EventItem[] = [
         title: "Lunch Conversations",
         blurb: "Table topics during lunch",
         leads: "Ian Selig",
-        detail: "Table conversations during lunch; proposed topics will be printed for each table.",
+        detail: "Table conversations during lunch, each table working from a printed topic.",
         topics: novemberTableTopics,
       },
       {
@@ -200,10 +145,11 @@ const eventsRaw: EventItem[] = [
         id: "contest",
         time: "2:20 – 2:40 pm",
         title: "2027 Student AI Innovator Award",
-        blurb: "Contest overview and how to enter",
+        blurb: "Award launch and how to enter",
         leads: "Steven Young",
         detail:
-          "Steven Young introduces the 2027 Student AI Innovator Award—timelines and entry steps follow in the guidelines packet.",
+          "Steven Young introduced the 2027 Student AI Innovator Award, covering categories, timeline, and how to nominate student work.",
+        link: { href: "/contest", label: "2027 award guidelines" },
       },
       {
         id: "wrap",
@@ -293,7 +239,7 @@ const eventsRaw: EventItem[] = [
     dateLabel: "January 23, 2026",
     status: "past",
     summary:
-      "Campus leads compared survey findings and classroom practice—the conversations that became the Top 10 Issues.",
+      "Campus leads compared survey findings and classroom practice. Those conversations became the Top 10 Issues.",
     participatingOrgs: januarySponsorOrgs,
     bannerSrc: "/images/events/archive/jan-11.jpg",
     images: [
@@ -359,28 +305,15 @@ export const events: EventItem[] = eventsRaw.map((event) => ({
   ...event,
   bannerSrc: event.bannerSrc ? withBase(event.bannerSrc) : undefined,
   images: event.images.map((img) => ({ ...img, src: withBase(img.src) })),
-  venue: event.venue
-    ? { ...event.venue, image: withBase(event.venue.image) }
-    : undefined,
+  sessions: event.sessions?.map((session) =>
+    session.link ? { ...session, link: { ...session.link, href: withBase(session.link.href) } } : session,
+  ),
   participatingOrgs: event.participatingOrgs?.map((org) => ({
     ...org,
     logo: org.logo ? withBase(org.logo) : undefined,
   })),
 }));
 
-
 export function getEvent(slug: string) {
   return events.find((e) => e.slug === slug);
-}
-
-export function getUpcomingEvents() {
-  return events.filter((e) => e.status === "upcoming");
-}
-
-/** Flat program lines for simple lists / previews. */
-export function getProgramLines(event: EventItem): string[] {
-  if (event.sessions?.length) {
-    return event.sessions.map((s) => `${s.time} — ${s.title}`);
-  }
-  return event.program ?? [];
 }

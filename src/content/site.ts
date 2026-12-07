@@ -8,9 +8,8 @@ export const site = {
   url: "https://wncexchange.com",
   tagline: "Brain first, then AI.",
   description:
-    "Findings from the 2026 WNC Educator Survey and regional summits: ten issues facing educators, campus practices in motion, and the November 13 Educators’ Exchange at Mars Hill University.",
+    "The 2027 Student AI Innovator Award for WNC students, plus findings from the 2026 WNC Educator Survey and regional summits: ten issues facing educators and campus practices in motion.",
   contactEmail: "wsederburg@gmail.com",
-  registerUrl: "https://novera.events/events/wnc-educators-exchange26",
   /** Local report PDFs under public/files/reports/. */
   fullReportUrl: "/files/reports/top-10-issues-full.pdf",
   shortReportUrl: "/files/reports/top-10-issues-short.pdf",
@@ -25,7 +24,7 @@ export const site = {
   org: "Land of Sky Workforce Development Board",
   brainHubName: "Brainhub",
   brainHubBlurb:
-    "The Educators’ Exchange is part of the 2026 Brainhub initiatives—regional convenings that connect AI literacy, workforce pathways, and educator collaboration across Western North Carolina.",
+    "The Educators’ Exchange is part of the 2026 Brainhub initiatives: regional convenings that connect AI literacy, workforce pathways, and educator collaboration across Western North Carolina.",
   authors: [
     {
       name: "Leigha Travis",
@@ -54,7 +53,7 @@ export const surveyAttribution = {
   name: "2026 WNC Educator Survey",
   when: "January 2026",
   blurb:
-    "Last January we asked educators across Western North Carolina how AI shows up in their classrooms, where policy hasn’t kept up, and what they need next. Their answers—and the conversations at the Land of Sky summits—became the Top 10 Issues.",
+    "Last January we asked educators across Western North Carolina how AI shows up in their classrooms, where policy hasn’t kept up, and what they need next. Their answers, and the conversations at the Land of Sky summits, became the Top 10 Issues.",
 };
 
 export type SiteConfig = typeof site;

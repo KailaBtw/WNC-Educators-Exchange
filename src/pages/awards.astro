@@ -6,6 +6,7 @@ import {
   awardsIntro,
   awardees,
   awardProfilePath,
+  upcomingAwards,
 } from "../content/awards";
 import { routes } from "../config/site";
 import { withBase } from "../lib/paths";
@@ -13,18 +14,31 @@ import { withBase } from "../lib/paths";
 
 <BaseLayout
   title={awardsIntro.title}
-  description="2026 BrAIn Hub Educator Award winners from Western North Carolina campuses."
+  description="2026 BrAIn Hub Educator Award winners from Western North Carolina campuses. The 2027 Student AI Innovator Award is now open for nominations."
 >
   <section class="section awards-hero">
     <div class="container awards-hero__inner">
       <p class="eyebrow">{awardsIntro.eyebrow}</p>
       <h1>{awardsIntro.title}</h1>
       <p class="awards-hero__dek">{awardsIntro.description}</p>
-      <div class="awards-hero__actions">
-        <Button href={routes.contest} variant="ghost">2027 Student AI Innovator Award →</Button>
-      </div>
     </div>
   </section>
+
+  <aside class="awards-next" aria-label={upcomingAwards.title}>
+    <div class="container awards-next__inner">
+      <p class="awards-next__copy">
+        <span class="awards-next__status">{upcomingAwards.status}</span>
+        <strong>{upcomingAwards.title}</strong>
+        <span class="awards-next__meta">
+          Three $1,000 student awards · due {upcomingAwards.deadline}
+        </span>
+      </p>
+      <div class="awards-next__actions">
+        <Button href={upcomingAwards.nominateUrl} external>Nominate</Button>
+        <Button href={routes.contest} variant="quiet">Guidelines →</Button>
+      </div>
+    </div>
+  </aside>
 
   <section class="section awards-grid-section" id="winners">
     <div class="container">
@@ -80,7 +94,7 @@ import { withBase } from "../lib/paths";
 
   <ContactCta
     title="Know an educator who should be here?"
-    description="Send a note about faculty doing careful AI work on your campus—we will follow up."
+    description="Send a note about faculty using AI on your campus. We will follow up."
   />
 </BaseLayout>
 
@@ -101,8 +115,63 @@ import { withBase } from "../lib/paths";
     font-size: 1.02rem;
   }
 
-  .awards-hero__actions {
-    margin-top: 0.95rem;
+  .awards-next {
+    background: color-mix(in srgb, var(--green-light) 30%, var(--cream));
+    border-block: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
+  }
+
+  .awards-next__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .awards-next__copy {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .awards-next__status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-strong);
+  }
+
+  .awards-next__copy strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .awards-next__meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .awards-next__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .awards-next__copy {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .awards-next__actions {
+      width: 100%;
+      flex-direction: column;
+    }
   }
 
   .awards-list {

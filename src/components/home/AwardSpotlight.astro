@@ -1,0 +1,204 @@
+---
+import SectionHeader from "../ui/SectionHeader.astro";
+import Button from "../ui/Button.astro";
+import { upcomingAwards } from "../../content/awards";
+import { contestGuide } from "../../content/contest";
+import { routes } from "../../config/site";
+
+const keyDates = contestGuide.dates.slice(-3);
+const who = upcomingAwards.highlights.find((h) => h.label === "Who");
+const accents = ["var(--purple)", "var(--blue)", "var(--green)"] as const;
+---
+
+<section class="section award-spotlight" id="award">
+  <div class="container">
+    <div data-reveal>
+      <SectionHeader eyebrow={upcomingAwards.status} title={upcomingAwards.title} align="center">
+        <p>{upcomingAwards.summary}</p>
+      </SectionHeader>
+    </div>
+
+    <ul class="award-spotlight__cats" aria-label="Award categories">
+      {
+        contestGuide.categories.map((name, index) => (
+          <li
+            data-reveal
+            data-reveal-delay={String(0.05 * index)}
+            data-reveal-y="18"
+            style={`--accent: ${accents[index % accents.length]}`}
+          >
+            <span class="award-spotlight__amount">$1,000</span>
+            <span class="award-spotlight__cat">{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ol class="award-spotlight__dates" aria-label="Key dates" data-reveal data-reveal-y="18">
+      {
+        keyDates.map((row) => (
+          <li>
+            <span class="award-spotlight__when">{row.when}</span>
+            <span class="award-spotlight__what">{row.what}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      who && (
+        <p class="award-spotlight__who" data-reveal data-reveal-y="12">
+          <strong>Who can enter:</strong> {who.text}
+        </p>
+      )
+    }
+
+    <div class="award-spotlight__actions" data-reveal data-reveal-y="12">
+      <Button href={upcomingAwards.nominateUrl} external>{upcomingAwards.nominateLabel}</Button>
+      <Button href={routes.contest} variant="secondary">Read the full guidelines</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .award-spotlight {
+    background:
+      radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--green-light) 32%, transparent), transparent 42%),
+      radial-gradient(circle at 92% 85%, color-mix(in srgb, var(--blue) 10%, transparent), transparent 40%),
+      var(--cream);
+  }
+
+  .award-spotlight__cats {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.15rem);
+    max-width: 60rem;
+  }
+
+  .award-spotlight__cats li {
+    --accent: var(--purple);
+    display: grid;
+    gap: 0.35rem;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    border-radius: var(--radius-md, 12px);
+    background: color-mix(in srgb, var(--white) 82%, var(--cream));
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    border-top: 4px solid var(--accent);
+  }
+
+  .award-spotlight__amount {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .award-spotlight__cat {
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .award-spotlight__dates {
+    list-style: none;
+    margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 60rem;
+    border-top: 2px solid color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  .award-spotlight__dates li {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1rem 0 0;
+  }
+
+  .award-spotlight__dates li::before {
+    content: "";
+    position: absolute;
+    top: -0.45rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 999px;
+    background: var(--green);
+    box-shadow: 0 0 0 3px var(--cream);
+  }
+
+  .award-spotlight__when {
+    font-weight: 700;
+    color: var(--green-strong);
+    font-size: 0.95rem;
+  }
+
+  .award-spotlight__what {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .award-spotlight__who {
+    margin: clamp(1.25rem, 3vw, 1.75rem) auto 0;
+    max-width: 44rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .award-spotlight__who strong {
+    color: var(--ink);
+  }
+
+  .award-spotlight__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+  }
+
+  @media (max-width: 720px) {
+    .award-spotlight__cats {
+      grid-template-columns: 1fr;
+    }
+
+    .award-spotlight__cats li {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 1rem;
+    }
+
+    .award-spotlight__dates {
+      grid-template-columns: 1fr;
+      border-top: 0;
+      border-left: 2px solid color-mix(in srgb, var(--green) 30%, transparent);
+      padding-left: 1rem;
+      gap: 0.85rem;
+    }
+
+    .award-spotlight__dates li {
+      padding: 0;
+    }
+
+    .award-spotlight__dates li::before {
+      top: 0.3rem;
+      left: -1.45rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .award-spotlight__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

@@ -8,34 +8,45 @@ alwaysApply: true
 ## Layout & hierarchy
 
 - One job per section: one headline, one short supporting sentence, one primary action.
-- Home event block: **full-width upcoming** first (with compact schedule), **past events below** in a 2-up grid (1-up on mobile)—do not use equal 3-card grids for mixed upcoming/past.
-- Steer users to dedicated pages for deep content. Prefer `/events/[slug]` for full schedule over stuffing interactive timelines into dialogs.
+- **Award-first home:** the 2027 Student AI Innovator Award leads (hero + spotlight), then 2026 winners, Issues/Schools, recent gatherings, About, Contact.
+- Home/events gatherings block: **full-width latest recap** first, **earlier gatherings below** in a 2-up grid (1-up on mobile)—no equal 3-card grids.
+- Steer users to dedicated pages for deep content: `/contest` for award guidelines, `/events/[slug]` for recaps.
 
-## Schedules
+## Awards
 
-- Interactive horizontal timeline is the program UI for Nov 13.
-- **Home:** `size="compact"` + `brief` + `showDetail` — day-at-a-glance track with a light selected-session panel (no deep topics); CTAs below still steer to the event page.
-- **Event page:** `size="full"` — primary content, not an afterthought under placeholders.
-- Always show a short hint that the track scrolls sideways and sessions are selectable.
-- Design for touch: horizontal scroll with `overscroll-behavior-x: contain`; stack CTAs full-width under ~640px.
+- Single nomination URL via `upcomingAwards.nominateUrl` in `src/content/awards.ts`—never scatter submission links.
+- Award content (categories, dates, eligibility) lives in `src/content/contest.ts`; components read from it rather than restating copy.
+- Keep the 2027 student award and the 2026 educator award winners clearly separate (different audiences).
+
+## Past events & recaps
+
+- Nov 13, 2026 at Mars Hill University is a **past** event—recap tense, no registration, no interactive schedule.
+- Recap program is a plain list (time, title, speakers); no sideways timelines.
+- Do not invent attendance numbers or outcomes—only use facts provided by the committee.
+
+## Galleries & carousels
+
+- Large photo sets go through `astro:assets` (`src/assets/...`), not raw `public/` files.
+- Carousels: short hand-picked sets, horizontal scroll with `overscroll-behavior-x: contain`, visible hint, keyboard + touch support.
+- Every photo needs alt text; confirm publishing consent before adding people photos.
 
 ## Modals
 
-- Keep modals for **issues** and **schools** practice browsing (established pattern).
-- Do **not** put the interactive day schedule in home event modals—too easy to miss.
+- Keep modals for **issues** and **schools** practice browsing and earlier-gathering photo cards (established pattern).
 - If a surface needs a modal, keep it light: summary + short list + link to the full page.
 
 ## Mobile
 
 - Check every new section at ~390px and ~768px before calling work done.
-- Prefer single-column stacks; avoid side-by-side text+actions that squeeze on small screens.
+- Prefer single-column stacks; avoid side-by-side text+actions that squeeze on small screens; stack CTAs full-width under ~640px.
 - Past-event cards: image + copy grid that collapses cleanly; clamp long summaries.
 
 ## Content & dates
 
-- Canonical upcoming event: **Friday, November 13, 2026 · Mars Hill University**.
-- Do not invent a 6th award winner or contest name—use working titles until sponsors confirm.
-- Single registration URL via `site.registerUrl` (no scattered `example.com` when a real link exists).
+- Most recent gathering: **November 13, 2026 · Mars Hill University** (past).
+- 2027 award key dates: submissions due **September 1, 2027**, winners notified **September 24**, showcase **October 1, 2027** at the BrainHub AI Summit.
+- Do not invent a 6th award winner—use working titles until sponsors confirm.
+- Copy style: plain, specific sentences. No em dashes in new copy (use commas, colons, or periods). Avoid hype words ("careful," "celebrate," "empower," "grounded"). Keep committee-written wording unless asked to edit it.
 
 ## Visual language
 
@@ -46,4 +57,4 @@ alwaysApply: true
 ## Process
 
 - Work one workstream at a time; pause for human verify + commit between streams.
-- Prefer small, testable UI increments; run `npm run build` after structural page changes.
+- Prefer small, testable UI increments; run `npm run build` and `npm run check` after structural page changes.

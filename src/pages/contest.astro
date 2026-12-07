@@ -14,11 +14,15 @@ const jumps = [
   { href: "#dates", label: "Dates" },
   { href: "#submission", label: "Submit" },
   { href: "#criteria", label: "Criteria" },
+  { href: "#nominate", label: "Nominate" },
   { href: "#contact", label: "Contact" },
 ];
 ---
 
-<BaseLayout title={contestGuide.title} description={contestGuide.overview[0]}>
+<BaseLayout
+  title={contestGuide.title}
+  description={`${upcomingAwards.status}: ${upcomingAwards.summary} Submissions due ${upcomingAwards.deadline}.`}
+>
   <section class="section contest-hero">
     <div class="container contest-hero__layout" data-reveal data-reveal-y="20">
       <div class="contest-hero__copy">
@@ -31,17 +35,21 @@ const jumps = [
         />
         <p class="eyebrow">{contestGuide.programLine}</p>
         <h1>{contestGuide.title}</h1>
-        <p class="contest-hero__draft">{contestGuide.draftLabel}</p>
+        <p class="contest-hero__status">
+          <span class="contest-hero__status-dot" aria-hidden="true"></span>
+          {upcomingAwards.status} · Due {upcomingAwards.deadline}
+        </p>
         <p class="contest-hero__prize">{contestGuide.prizeLine}</p>
         <p class="contest-hero__lede">
           Nominate completed student AI projects from WNC high schools, community colleges,
-          colleges, and universities—any discipline. Showcase at the BrainHub AI Summit,
+          colleges, and universities, in any field. Winners present at the BrainHub AI Summit on
           October 1, 2027.
         </p>
+        <p class="contest-hero__draft">{contestGuide.draftLabel}</p>
         <div class="contest-hero__actions">
-          <Button href="#overview">Read guidelines</Button>
-          <Button href={routes.november} variant="quiet">Nov 13 program →</Button>
-          <Button href={routes.awards} variant="ghost">Past Awards →</Button>
+          <Button href={upcomingAwards.nominateUrl} external>{upcomingAwards.nominateLabel}</Button>
+          <Button href="#overview" variant="secondary">Read the guidelines</Button>
+          <Button href={routes.awards} variant="ghost">2026 winners →</Button>
         </div>
       </div>
       <figure class="contest-hero__figure">
@@ -195,6 +203,17 @@ const jumps = [
     </div>
   </section>
 
+  <section class="section section--tight" id="nominate">
+    <div class="container contest-nominate" data-reveal data-reveal-y="18">
+      <div>
+        <p class="eyebrow">{upcomingAwards.status}</p>
+        <h2>Submitting a nomination</h2>
+        <p class="muted">{upcomingAwards.note}</p>
+      </div>
+      <Button href={upcomingAwards.nominateUrl} external>{upcomingAwards.nominateLabel}</Button>
+    </div>
+  </section>
+
   <section class="section section--tight contest-alt" id="contact">
     <div class="container contest-block" data-reveal data-reveal-y="18">
       <p class="eyebrow">Contact</p>
@@ -253,10 +272,52 @@ const jumps = [
   }
 
   .contest-hero__draft {
-    margin: 0 0 0.4rem;
-    font-size: 0.88rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--muted);
+  }
+
+  .contest-hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--green) 14%, white);
+    color: var(--green-strong);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .contest-hero__status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  .contest-nominate {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--green-light) 35%, white);
+  }
+
+  .contest-nominate h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+  }
+
+  .contest-nominate p {
+    margin: 0;
+    max-width: 36rem;
   }
 
   .contest-hero__prize {
@@ -584,6 +645,16 @@ const jumps = [
     .contest-hero__actions :global(.btn) {
       width: 100%;
       justify-content: center;
+    }
+
+    .contest-nominate {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1.35rem;
+    }
+
+    .contest-nominate :global(.btn) {
+      width: 100%;
     }
 
     .contest-table tbody th {

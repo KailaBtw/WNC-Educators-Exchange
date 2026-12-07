@@ -1,339 +1,101 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/ui/Button.astro";
-import ScheduleTimeline from "../../components/events/ScheduleTimeline.astro";
+import FeaturedRecap from "../../components/events/FeaturedRecap.astro";
 import PastEventCard from "../../components/events/PastEventCard.astro";
 import PastEventDialogs from "../../components/events/PastEventDialogs.astro";
-import ParticipatingOrgs from "../../components/events/ParticipatingOrgs.astro";
 import ContactCta from "../../components/layout/ContactCta.astro";
-import LocationCard from "../../components/ui/LocationCard.astro";
 import { events } from "../../content/events";
-import { site } from "../../content/site";
+import { upcomingAwards } from "../../content/awards";
+import { routes } from "../../config/site";
 
-const upcoming = events.find((e) => e.status === "upcoming");
 const past = events.filter((e) => e.status === "past");
+const [latest, ...older] = past;
 ---
 
 <BaseLayout
-  title="November 13 · Events"
-  description="Friday, November 13, 2026 Educators’ Exchange at Mars Hill University—plus previous WNC regional gatherings."
+  title="Events"
+  description="Recaps of WNC Educators’ Exchange gatherings: November 13, 2026 at Mars Hill University, Brainhub, and the January AI Summit."
 >
+  <section class="section section--tight events-page__intro">
+    <div class="container" data-reveal>
+      <p class="eyebrow">Events</p>
+      <h1>Regional gatherings</h1>
+      <p class="muted events-page__lede">
+        Western North Carolina educators come together to compare AI practice, share survey
+        findings, and plan next steps.
+      </p>
+    </div>
+  </section>
+
   {
-    upcoming && (
-      <>
-      <section class="section" id="upcoming">
+    latest && (
+      <section class="section section--tight" id="latest">
         <div class="container">
-          <article class="events-page__featured" data-reveal data-reveal-y="28">
-            <div class="events-page__featured-head">
-              <div class="events-page__featured-copy">
-                <p class="events-page__status">Upcoming · {upcoming.category}</p>
-                <p class="events-page__date">{upcoming.dateLabel}</p>
-                <h1>{upcoming.title}</h1>
-                <p class="events-page__meta">
-                  {upcoming.hoursLabel && <span>{upcoming.hoursLabel}</span>}
-                  {upcoming.location && (
-                    <span>
-                      {upcoming.hoursLabel ? "· " : ""}
-                      {upcoming.location}
-                    </span>
-                  )}
-                  {upcoming.costLabel && (
-                    <span>
-                      {upcoming.hoursLabel || upcoming.location ? "· " : ""}
-                      {upcoming.costLabel}
-                    </span>
-                  )}
-                </p>
-                <p class="events-page__summary">{upcoming.summary}</p>
-                <div class="events-page__actions">
-                  {upcoming.registerUrl && (
-                    <Button href={upcoming.registerUrl} external>
-                      Register for Nov 13
-                    </Button>
-                  )}
-                </div>
-              </div>
-              {upcoming.images[0] && (
-                <figure class="events-page__featured-photo">
-                  <img
-                    src={upcoming.images[0].src}
-                    alt={upcoming.images[0].alt}
-                    width="480"
-                    height="360"
-                  />
-                  <figcaption>November 13 · Student Center · Mars Hill University</figcaption>
-                </figure>
-              )}
-            </div>
-            {upcoming.venue && (
-              <div class="events-page__venue" id="location">
-                <p class="eyebrow">Getting there</p>
-                <h2 class="events-page__venue-title">Student Center · campus directions</h2>
-                <LocationCard venue={upcoming.venue} />
-              </div>
-            )}
-          </article>
+          <FeaturedRecap event={latest} />
         </div>
       </section>
-
-      {
-        upcoming.sessions?.length ? (
-          <section class="section section--tight events-page__program" id="program">
-            <div class="container">
-              <div class="events-page__program-head">
-                <p class="eyebrow">Program</p>
-                <h2>Day schedule</h2>
-                <p class="muted">
-                  All sessions at a glance. Tap any card for speakers, notes, and table topics.
-                </p>
-              </div>
-
-              {
-                upcoming.beforeEvent && upcoming.beforeEvent.length > 0 && (
-                  <aside class="events-page__prep">
-                    <p class="eyebrow">Before the event</p>
-                    <h3>Prep underway</h3>
-                    <ul>
-                      {upcoming.beforeEvent.map((item) => (
-                        <li>{item}</li>
-                      ))}
-                    </ul>
-                  </aside>
-                )
-              }
-
-              <div class="events-page__schedule">
-                <ScheduleTimeline
-                  sessions={upcoming.sessions}
-                  idPrefix="events-index-nov"
-                  size="compact"
-                  layout="grid"
-                  showDetail
-                />
-              </div>
-            </div>
-          </section>
-        ) : null
-      }
-
-      {upcoming.participatingOrgs && upcoming.participatingOrgs.length > 0 && (
-        <ParticipatingOrgs
-          orgs={upcoming.participatingOrgs}
-          heading="Participating organizations"
-          lede="Host campus, sponsoring institutions, and partners for the November Exchange."
-        />
-      )}
-
-      <section class="section section--tight" id="register">
-        <div class="container events-page__register">
-          <div>
-            <p class="eyebrow">Registration</p>
-            <h2>Join us November 13</h2>
-            <p class="muted">
-              Registration is hosted on a separate site. Enrollment is limited.
-            </p>
-          </div>
-          <Button href={upcoming.registerUrl ?? site.registerUrl} external>
-            Register for Nov 13
-          </Button>
-        </div>
-      </section>
-      </>
     )
   }
 
   {
-    past.length > 0 && (
+    older.length > 0 && (
       <section class="section" id="archive">
         <div class="container">
           <div class="events-page__past-head" data-reveal>
             <p class="eyebrow">Archive</p>
-            <h2 class="events-page__past-title">Previous gatherings</h2>
+            <h2 class="events-page__past-title">Earlier gatherings</h2>
             <p class="muted">
-              Earlier convenings that fed the survey conversation and the regional workplan. Open a
-              card for photos and gathering details.
+              The convenings that fed the survey conversation and the regional workplan. Open a card
+              for photos and gathering details.
             </p>
           </div>
 
           <div class="events-page__past-grid">
-            {
-              past.map((event, index) => (
-                <PastEventCard event={event} revealDelay={String(0.06 * index)} />
-              ))
-            }
+            {older.map((event, index) => (
+              <PastEventCard event={event} revealDelay={String(0.06 * index)} />
+            ))}
           </div>
         </div>
       </section>
     )
   }
 
+  <section class="section section--tight" id="next">
+    <div class="container events-page__next" data-reveal data-reveal-y="20">
+      <div>
+        <p class="eyebrow">What’s next</p>
+        <h2>{upcomingAwards.title}</h2>
+        <p class="muted">
+          Winners present at the BrainHub AI Summit on October 1, 2027. Nominate completed student
+          AI projects from WNC schools and campuses.
+        </p>
+      </div>
+      <Button href={routes.contest}>See the award</Button>
+    </div>
+  </section>
+
   <ContactCta
-    title="Questions about November 13?"
-    description="Registration, program details, or bringing a campus team—send a note and we will follow up."
+    title="Questions about the Exchange?"
+    description="Follow-up from November 13, a campus team joining a future gathering, or questions about the 2027 award. Send a note and we will follow up."
   />
 </BaseLayout>
 
-<PastEventDialogs events={events} />
+<PastEventDialogs events={older} />
 
 <style>
-  .events-page__featured {
-    display: grid;
-    gap: 1.5rem;
-    padding: clamp(1.15rem, 3vw, 1.85rem);
-    border-radius: var(--radius-lg);
-    background:
-      linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--green-light) 28%, white),
-        color-mix(in srgb, var(--cream) 88%, white)
-      );
-    border: 1px solid color-mix(in srgb, var(--green) 14%, transparent);
+  .events-page__intro {
+    padding-bottom: 0;
   }
 
-  .events-page__featured-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.65fr);
-    gap: clamp(1rem, 3vw, 1.75rem);
-    align-items: start;
-  }
-
-  .events-page__venue {
-    display: grid;
-    gap: 0.55rem;
-    max-width: 36rem;
-    padding-top: 0.35rem;
-    border-top: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
-  }
-
-  .events-page__venue-title {
-    margin: 0 0 0.25rem;
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  }
-
-  .events-page__status {
-    margin: 0 0 0.55rem;
-    color: var(--green);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .events-page__date {
-    margin: 0 0 0.35rem;
-    color: var(--blue);
-    font-family: var(--font-display);
-    font-size: clamp(1.55rem, 3.2vw, 2.1rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-
-  .events-page__featured-copy h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.85rem, 3.8vw, 2.65rem);
-    line-height: 1.12;
-    max-width: none;
-    text-wrap: pretty;
-  }
-
-  .events-page__meta {
-    margin: 0 0 0.75rem;
-    color: var(--green-strong, var(--green));
-    font-weight: 600;
-  }
-
-  .events-page__summary {
-    margin: 0 0 1.1rem;
-    color: var(--muted);
-    max-width: 40rem;
-  }
-
-  .events-page__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  .events-page__featured-photo {
-    margin: 0;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background: color-mix(in srgb, var(--green-light) 35%, white);
-    border: 1px solid color-mix(in srgb, var(--green) 12%, transparent);
-  }
-
-  .events-page__featured-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 16rem;
-    object-fit: cover;
-  }
-
-  .events-page__featured-photo figcaption {
-    padding: 0.55rem 0.75rem 0.7rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-    background: color-mix(in srgb, var(--white) 70%, transparent);
-  }
-
-  .events-page__program {
-    background: color-mix(in srgb, var(--cream) 70%, white);
-  }
-
-  .events-page__program-head {
-    margin-bottom: 1.35rem;
-    max-width: 40rem;
-  }
-
-  .events-page__program-head h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  .events-page__intro h1 {
     margin: 0.3rem 0 0.5rem;
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
   }
 
-  .events-page__schedule {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .events-page__prep {
-    margin: 0 0 1.5rem;
-    padding: 1.1rem 1.2rem;
-    max-width: 42rem;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--green-light) 28%, white);
-    border: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
-  }
-
-  .events-page__prep h3 {
-    margin: 0.25rem 0 0.65rem;
-    font-size: 1.15rem;
-  }
-
-  .events-page__prep ul {
+  .events-page__lede {
+    max-width: 40rem;
     margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 0.4rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-
-  .events-page__register {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--green-light) 35%, white);
-  }
-
-  .events-page__register h2 {
-    font-size: clamp(1.6rem, 3vw, 2rem);
-    margin: 0.35rem 0 0.5rem;
   }
 
   .events-page__past-head {
@@ -352,44 +114,42 @@ const past = events.filter((e) => e.status === "past");
     gap: clamp(1rem, 2.5vw, 1.5rem);
   }
 
-  @media (max-width: 900px) {
-    .events-page__featured-head {
-      grid-template-columns: 1fr;
-    }
+  .events-page__next {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--green-light) 35%, white);
+  }
 
-    .events-page__featured-photo {
-      max-width: none;
-      width: 100%;
-    }
+  .events-page__next h2 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin: 0.35rem 0 0.5rem;
+  }
 
-    .events-page__featured-photo img {
-      max-height: 14rem;
-    }
+  .events-page__next p {
+    margin: 0;
+    max-width: 36rem;
   }
 
   @media (max-width: 720px) {
     .events-page__past-grid {
       grid-template-columns: 1fr;
     }
+  }
 
-    .events-page__actions {
+  @media (max-width: 640px) {
+    .events-page__next {
       flex-direction: column;
       align-items: stretch;
+      padding: 1.35rem;
     }
 
-    .events-page__actions :global(.btn) {
+    .events-page__next :global(.btn) {
       width: 100%;
-      justify-content: center;
-    }
-
-    .events-page__register {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .events-page__register :global(.btn) {
-      width: 100%;
-      justify-content: center;
     }
   }
 </style>

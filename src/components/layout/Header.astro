@@ -1,5 +1,6 @@
 ---
 import { site } from "../../content/site";
+import { upcomingAwards } from "../../content/awards";
 import { routes } from "../../config/site";
 import { asset, withBase } from "../../lib/paths";
 
@@ -10,11 +11,11 @@ const localPath =
 
 const links = [
   { href: routes.home, label: "Home" },
+  { href: routes.contest, label: "2027 Award" },
+  { href: routes.awards, label: "Past Winners" },
   { href: routes.events, label: "Events" },
   { href: routes.issues, label: "Issues" },
   { href: routes.schools, label: "Schools" },
-  { href: routes.contest, label: "Contest" },
-  { href: routes.awards, label: "Awards" },
   { href: routes.resources, label: "Resources" },
   { href: routes.about, label: "About" },
   { href: routes.contact, label: "Contact" },
@@ -52,6 +53,14 @@ function isActive(href: string) {
         ))
       }
     </nav>
+    <a
+      class="header-cta"
+      href={upcomingAwards.nominateUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Nominate
+    </a>
   </div>
 </header>
 
@@ -114,10 +123,36 @@ function isActive(href: string) {
     color: var(--purple);
   }
 
-  @media (max-width: 900px) {
+  .header-cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.2rem;
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--purple);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    background: color-mix(in srgb, var(--purple) 82%, var(--ink));
+  }
+
+  @media (max-width: 960px) {
     .site-header__inner {
       flex-wrap: wrap;
       padding-block: 0.75rem;
+    }
+
+    .header-cta {
+      margin-left: auto;
     }
 
     .nav {

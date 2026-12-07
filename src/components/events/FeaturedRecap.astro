@@ -1,0 +1,159 @@
+---
+import Button from "../ui/Button.astro";
+import type { EventItem } from "../../content/events";
+import { withBase } from "../../lib/paths";
+
+interface Props {
+  event: EventItem;
+  /** Heading level for the event title (h2 on index pages, h3 inside a section). */
+  as?: "h2" | "h3";
+}
+
+const { event, as: Heading = "h2" } = Astro.props;
+const cover = event.images[0];
+const href = `/events/${event.slug}`;
+const sessionCount = event.sessions?.length ?? 0;
+const orgCount = event.participatingOrgs?.length ?? 0;
+---
+
+<article class="recap" data-reveal data-reveal-y="24">
+  {
+    cover && (
+      <a class="recap__media" href={withBase(href)} tabindex="-1" aria-hidden="true">
+        <img src={cover.src} alt="" width="720" height="480" loading="lazy" />
+        <span class="recap__date">{event.dateLabel}</span>
+      </a>
+    )
+  }
+  <div class="recap__body">
+    <p class="recap__kicker">Recap{event.location ? ` · ${event.location}` : ""}</p>
+    <Heading class="recap__title">
+      <a href={withBase(href)}>{event.title}</a>
+    </Heading>
+    <p class="recap__summary">{event.summary}</p>
+    {
+      sessionCount > 0 && (
+        <p class="recap__facts">
+          {sessionCount} sessions
+          {orgCount > 0 && ` · ${orgCount} participating organizations`}
+        </p>
+      )
+    }
+    <div class="recap__actions">
+      <Button href={href}>See the recap</Button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .recap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--green-light) 28%, white),
+        color-mix(in srgb, var(--cream) 88%, white)
+      );
+    border: 1px solid color-mix(in srgb, var(--green) 14%, transparent);
+  }
+
+  .recap__media {
+    position: relative;
+    display: block;
+    min-height: 16rem;
+    background: color-mix(in srgb, var(--green-light) 40%, white);
+  }
+
+  .recap__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .recap__date {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--cream) 92%, white);
+    color: var(--blue-strong);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .recap__body {
+    display: grid;
+    align-content: center;
+    gap: 0.55rem;
+    padding: clamp(1.15rem, 3vw, 1.85rem);
+  }
+
+  .recap__kicker {
+    margin: 0;
+    color: var(--green-strong);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .recap__title {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.18;
+  }
+
+  .recap__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .recap__title a:hover {
+    color: var(--purple);
+  }
+
+  .recap__summary {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .recap__facts {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .recap__actions {
+    padding-top: 0.35rem;
+  }
+
+  @media (max-width: 760px) {
+    .recap {
+      grid-template-columns: 1fr;
+    }
+
+    .recap__media {
+      min-height: 12rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .recap__actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

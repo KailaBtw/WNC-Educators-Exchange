@@ -21,8 +21,8 @@ export const deploy = {
 export const routes = {
   home: "/",
   events: "/events",
-  /** Canonical Nov 13 program lives on the events index — no separate slug page. */
-  november: "/events",
+  /** Nov 13, 2026 Exchange recap. */
+  november: "/events/november-2026",
   brainHub: "/events/brain-hub",
   january: "/events/january-event",
   issues: "/issues",

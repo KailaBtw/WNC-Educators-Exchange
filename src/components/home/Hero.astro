@@ -1,6 +1,7 @@
 ---
 import Button from "../ui/Button.astro";
 import { site } from "../../content/site";
+import { upcomingAwards } from "../../content/awards";
 import { routes } from "../../config/site";
 import { cssUrl } from "../../lib/paths";
 ---
@@ -17,16 +18,21 @@ import { cssUrl } from "../../lib/paths";
   </a>
   <span class="hero__org">Part of the “{site.brainHubName}” initiative</span>
   <div class="container hero__content" data-reveal data-reveal-y="24">
-    <p class="hero__brand">{site.name}</p>
-    <h1>AI for educators, grounded in Western North Carolina.</h1>
+    <p class="hero__brand">{upcomingAwards.title}</p>
+    <h1>Nominate a student AI project from Western North Carolina</h1>
+    <p class="hero__status">
+      <span class="hero__status-dot" aria-hidden="true"></span>
+      {upcomingAwards.status} · Due {upcomingAwards.deadline}
+    </p>
     <p class="hero__support">
-      AI is already in WNC classrooms. Here’s what educators reported, what campuses are trying,
-      and how to join the conversation with peers on Nov. 13 at Mars Hill University —
-      registration 9:00 am, program 9:30 am–3:00 pm, free.
+      Three $1,000 awards for high school, community college, college, and university students in
+      any field. Winners present at the BrainHub AI Summit on October 1, 2027.
     </p>
     <div class="hero__actions">
-      <Button href={site.registerUrl} variant="light" external>Register for Nov 13</Button>
-      <Button href={routes.november} variant="secondary">Event details</Button>
+      <Button href={upcomingAwards.nominateUrl} variant="light" external>
+        {upcomingAwards.nominateLabel}
+      </Button>
+      <Button href={routes.contest} variant="secondary">Read the guidelines</Button>
     </div>
   </div>
 </section>
@@ -117,9 +123,31 @@ import { cssUrl } from "../../lib/paths";
   }
 
   .hero h1 {
-    font-size: clamp(2.1rem, 4.8vw, 3.15rem);
-    max-width: 24ch;
+    font-size: clamp(2.1rem, 5.2vw, 3.5rem);
+    max-width: 22ch;
     margin-bottom: 0.85rem;
+  }
+
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .hero__status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--green-light);
+    flex-shrink: 0;
   }
 
   .hero__support {
@@ -142,5 +170,21 @@ import { cssUrl } from "../../lib/paths";
 
   .hero__actions :global(.btn--light) {
     box-shadow: 0 8px 24px color-mix(in srgb, #000 22%, transparent);
+  }
+
+  @media (max-width: 640px) {
+    .hero__content {
+      padding-bottom: 4.75rem;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .hero__status {
+      font-size: 0.78rem;
+    }
   }
 </style>

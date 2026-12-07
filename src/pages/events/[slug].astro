@@ -1,16 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/ui/Button.astro";
-import ScheduleTimeline from "../../components/events/ScheduleTimeline.astro";
 import ParticipatingOrgs from "../../components/events/ParticipatingOrgs.astro";
 import ContactCta from "../../components/layout/ContactCta.astro";
-import { events, getEvent, getProgramLines } from "../../content/events";
-import { site } from "../../content/site";
+import { events, getEvent } from "../../content/events";
 import { routes } from "../../config/site";
 import { withBase } from "../../lib/paths";
 
 export function getStaticPaths() {
-  // Upcoming Nov 13 program is on /events — only past events keep slug pages.
   return events
     .filter((event) => event.status === "past")
     .map((event) => ({
@@ -25,8 +22,9 @@ if (!event) {
   return Astro.redirect(withBase(routes.events));
 }
 
-const programLines = getProgramLines(event);
-const hasSchedule = Boolean(event.sessions?.length);
+const sessions = event.sessions ?? [];
+const program = event.program ?? [];
+const isNovember = event.slug === "november-2026";
 ---
 
 <BaseLayout title={event.title} description={event.summary}>
@@ -36,20 +34,12 @@ const hasSchedule = Boolean(event.sessions?.length);
         <p class="eyebrow">{event.category}</p>
         <h1>{event.title}</h1>
         <p class="event-hero__meta">
-          <span>{event.dateLabel}</span>
-          {event.hoursLabel && <span>· {event.hoursLabel}</span>}
-          {event.location && <span>· {event.location}</span>}
-          {event.costLabel && <span>· {event.costLabel}</span>}
+          {event.dateLabel}
+          {event.location && ` · ${event.location}`}
         </p>
         <p class="event-hero__summary muted">{event.summary}</p>
         <div class="event-hero__actions">
-          {
-            event.registerUrl && (
-              <Button href={event.registerUrl} external>
-                Register for Nov 13
-              </Button>
-            )
-          }
+          {isNovember && <Button href={routes.contest}>2027 Student AI Innovator Award</Button>}
           <Button href={routes.events} variant="secondary">All events</Button>
         </div>
       </div>
@@ -68,44 +58,43 @@ const hasSchedule = Boolean(event.sessions?.length);
     <div class="container">
       <div class="event-program__head">
         <p class="eyebrow">Program</p>
-        <h2>{hasSchedule ? "Day schedule" : "Session outline"}</h2>
-        {
-          hasSchedule && (
-            <p class="muted">
-              All sessions at a glance. Tap any card for speakers, notes, and table topics.
-            </p>
-          )
-        }
+        <h2>{sessions.length ? "What was on the program" : "Session outline"}</h2>
       </div>
 
       {
-        event.beforeEvent && event.beforeEvent.length > 0 && (
-          <aside class="event-program__prep">
-            <p class="eyebrow">Before the event</p>
-            <h3>Prep underway</h3>
-            <ul>
-              {event.beforeEvent.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </aside>
-        )
-      }
-
-      {
-        hasSchedule ? (
-          <div class="event-program__timeline">
-            <ScheduleTimeline
-              sessions={event.sessions!}
-              idPrefix={`page-${event.slug}`}
-              size="full"
-              layout="vertical"
-              showDetail
-            />
-          </div>
+        sessions.length ? (
+          <ol class="event-sessions">
+            {sessions.map((session) => (
+              <li class="event-sessions__item">
+                <p class="event-sessions__time">{session.time}</p>
+                <div class="event-sessions__body">
+                  <h3>{session.title}</h3>
+                  {session.leads && <p class="event-sessions__leads">{session.leads}</p>}
+                  {session.detail && <p class="event-sessions__detail">{session.detail}</p>}
+                  {session.topics && session.topics.length > 0 && (
+                    <ul class="event-sessions__topics">
+                      {session.topics.map((topic) => (
+                        <li>{topic}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {session.link && (
+                    <a
+                      class="event-sessions__link"
+                      href={session.link.href}
+                      target={/^https?:/.test(session.link.href) ? "_blank" : undefined}
+                      rel={/^https?:/.test(session.link.href) ? "noopener noreferrer" : undefined}
+                    >
+                      {session.link.label} →
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
         ) : (
           <ol class="event-program__list">
-            {programLines.map((item) => (
+            {program.map((item) => (
               <li>{item}</li>
             ))}
           </ol>
@@ -118,36 +107,13 @@ const hasSchedule = Boolean(event.sessions?.length);
     event.participatingOrgs && event.participatingOrgs.length > 0 && (
       <ParticipatingOrgs
         orgs={event.participatingOrgs}
-        heading={
-          event.status === "upcoming"
-            ? "Participating organizations"
-            : "Sponsor organizations"
-        }
+        heading={isNovember ? "Participating organizations" : "Sponsor organizations"}
         lede={
-          event.status === "upcoming"
+          isNovember
             ? "Host campus, sponsoring institutions, and partners for the November Exchange."
             : "Campuses and partners from the January gathering mailing list."
         }
       />
-    )
-  }
-
-  {
-    event.status === "upcoming" && (
-      <section class="section section--tight" id="register">
-        <div class="container event-register">
-          <div>
-            <p class="eyebrow">Registration</p>
-            <h2>Join us November 13</h2>
-            <p class="muted">
-              Registration is hosted on a separate site. Enrollment is limited.
-            </p>
-          </div>
-          <Button href={event.registerUrl ?? site.registerUrl} external>
-            Register for Nov 13
-          </Button>
-        </div>
-      </section>
     )
   }
 
@@ -223,28 +189,6 @@ const hasSchedule = Boolean(event.sessions?.length);
     margin: 0.3rem 0 0.5rem;
   }
 
-  .event-program__prep {
-    margin: 0 0 1.5rem;
-    padding: 1.1rem 1.2rem;
-    max-width: 42rem;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--green-light) 28%, white);
-    border: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
-  }
-
-  .event-program__prep h3 {
-    margin: 0.25rem 0 0.65rem;
-    font-size: 1.15rem;
-  }
-
-  .event-program__prep ul {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 0.45rem;
-    color: var(--muted);
-  }
-
   .event-program__list {
     padding-left: 1.25rem;
     display: grid;
@@ -253,20 +197,69 @@ const hasSchedule = Boolean(event.sessions?.length);
     color: var(--muted);
   }
 
-  .event-register {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--green-light) 35%, white);
+  .event-sessions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    max-width: 48rem;
+    border-left: 2px solid color-mix(in srgb, var(--green) 30%, transparent);
   }
 
-  .event-register h2 {
-    font-size: clamp(1.6rem, 3vw, 2rem);
-    margin: 0.35rem 0 0.5rem;
+  .event-sessions__item {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.9rem 0 0.9rem 1rem;
+  }
+
+  .event-sessions__item + .event-sessions__item {
+    border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .event-sessions__time {
+    margin: 0.15rem 0 0;
+    color: var(--green);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-sessions__body h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .event-sessions__leads {
+    margin: 0.25rem 0 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .event-sessions__detail {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .event-sessions__topics {
+    margin: 0.45rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .event-sessions__link {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 0.9rem;
   }
 
   @media (max-width: 900px) {
@@ -295,14 +288,9 @@ const hasSchedule = Boolean(event.sessions?.length);
       justify-content: center;
     }
 
-    .event-register {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .event-register :global(.btn) {
-      width: 100%;
-      justify-content: center;
+    .event-sessions__item {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
     }
   }
 </style>

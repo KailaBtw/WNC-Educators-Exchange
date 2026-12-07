@@ -1,15 +1,15 @@
 /**
- * 2027 Student AI Innovator Award — DRAFT guidelines (September 2026).
+ * 2027 Student AI Innovator Award — guidelines (September 2026).
  * Public page content for /contest. Internal committee open items stay off-page.
  */
 
 export const contestGuide = {
   programLine: "WNC Educator’s Exchange  ·  BrainHub – AI Summit 2027",
   title: "2027 Student AI Innovator Award",
-  draftLabel: "DRAFT Award Guidelines – September 2026",
+  draftLabel: "Award guidelines, September 2026",
   prizeLine: "$1,000 award for each of three winners",
   overview: [
-    "The WNC Educator’s Exchange planning committee invites Western North Carolina’s high schools, community colleges, colleges, and universities to nominate completed student projects for the 2027 Student AI Innovator Award. The award recognizes and celebrates creative, effective, and responsible student use of artificial intelligence (AI)—in any discipline and at any level.",
+    "The WNC Educator’s Exchange planning committee invites Western North Carolina’s high schools, community colleges, colleges, and universities to nominate completed student projects for the 2027 Student AI Innovator Award. The award recognizes creative, effective, and responsible student use of artificial intelligence (AI), in any discipline and at any level.",
     "Students are recognized for work they have already done as part of their education. Educators are encouraged to share information about this award with students and to nominate student work. Students may also nominate their own work. Every submission names the student’s school, and both are recognized alongside the students.",
   ],
   counties: [
@@ -56,7 +56,7 @@ export const contestGuide = {
     },
     {
       label: "Eligible work",
-      text: "Any student project completed between November 15, 2026 and August 31, 2027 in which AI or machine learning played a substantive, documented role—as the subject of the work or as the method used to accomplish it. Work may come from course assignments, capstones, labs, studios, shops, clinicals, research, service-learning, work-based learning, clubs, or a student’s own initiative under an educator’s sponsorship. Work does not need to be related to a computer science or technology course. Students from any discipline are encouraged to participate. Commercial or entrepreneurial projects are eligible if the work meets award guidelines and the evaluation rubric.",
+      text: "Any student project completed between November 15, 2026 and August 31, 2027 in which AI or machine learning played a substantive, documented role, either as the subject of the work or as the method used to accomplish it. Work may come from course assignments, capstones, labs, studios, shops, clinicals, research, service-learning, work-based learning, clubs, or a student’s own initiative under an educator’s sponsorship. Work does not need to be related to a computer science or technology course. Students from any discipline are encouraged to participate. Commercial or entrepreneurial projects are eligible if the work meets award guidelines and the evaluation rubric.",
     },
   ],
   categoriesIntro:

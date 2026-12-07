@@ -27,13 +27,13 @@ export const resourcesIntro = {
 
 /** Featured band under the hero — primary next step for most visitors. */
 export const resourcesFeatured = {
-  eyebrow: "Next gathering",
-  title: "November 13 Educators’ Exchange",
-  when: "Friday, November 13, 2026 · Mars Hill University",
+  eyebrow: "For your students",
+  title: "2027 Student AI Innovator Award",
+  when: "Three $1,000 awards · submissions due September 1, 2027",
   blurb:
-    "Full day schedule, contest slot, and campus share-outs. Register through Novera, then skim the program.",
-  primary: { href: site.registerUrl, label: "Register for Nov 13", external: true },
-  secondary: { href: routes.november, label: "View the program →" },
+    "Share the award with students who use AI in any field, or nominate a finished project yourself.",
+  primary: { href: routes.contest, label: "Read the guidelines", external: false },
+  secondary: { href: routes.november, label: "November 13 recap →" },
 };
 
 export const resourceGroups: ResourceGroup[] = [
@@ -41,7 +41,7 @@ export const resourceGroups: ResourceGroup[] = [
     id: "tools",
     title: "Classroom tools",
     eyebrow: "Materials first",
-    lede: "Tools that work from sources you provide—or from structured faculty PD—rather than open-ended chat.",
+    lede: "Tools that work from sources you provide, or from structured faculty PD, rather than open-ended chat.",
     accent: "purple",
     items: [
       {
@@ -70,7 +70,7 @@ export const resourceGroups: ResourceGroup[] = [
     id: "access",
     title: "Captions & transcripts",
     eyebrow: "Access",
-    lede: "For class recordings and live sessions—helps teachers review, and helps students who are Deaf, hard of hearing, or need text to process speech.",
+    lede: "For class recordings and live sessions. It helps teachers review and helps students who are Deaf, hard of hearing, or need text to process speech.",
     accent: "blue",
     items: [
       {
@@ -100,7 +100,7 @@ export const resourceGroups: ResourceGroup[] = [
     id: "frameworks",
     title: "Literacy & guidance",
     eyebrow: "Frameworks",
-    lede: "Public frameworks for teaching with and about AI—useful when drafting syllabus language or campus guidance.",
+    lede: "Public frameworks for teaching with and about AI. Useful when drafting syllabus language or campus guidance.",
     accent: "green",
     items: [
       {

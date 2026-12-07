@@ -1,4 +1,5 @@
 import { withBase } from "../lib/paths";
+import { contestGuide } from "./contest";
 
 export type AwardGalleryImage = {
   src: string;
@@ -36,7 +37,7 @@ export const awardsIntro = {
   eyebrow: "Past Awards",
   title: "2026 A.I. Innovation in Education Award Winners",
   description:
-    "The six 2026 BrAIn Hub Educator Award winners—WNC educators using AI to strengthen student achievement, workforce readiness, and institutional practice.",
+    "The six 2026 BrAIn Hub Educator Award winners: WNC educators using AI to strengthen student achievement, workforce readiness, and institutional practice.",
 };
 
 /**
@@ -44,11 +45,16 @@ export const awardsIntro = {
  * (`src/content/contest.ts`). Optional PDF/Drive packet via `guideUrl`.
  */
 export const upcomingAwards = {
-  eyebrow: "Competition",
+  eyebrow: "Nominations open",
+  status: "Nominations open",
   title: "2027 Student AI Innovator Award",
   summary:
-    "Three $1,000 awards for creative, effective, and responsible student AI work from WNC high schools, community colleges, colleges, and universities—any discipline.",
+    "Three $1,000 awards for creative, effective, and responsible student AI work from WNC high schools, community colleges, colleges, and universities, in any field.",
   when: "Introduced at the November 13 Educators’ Exchange · presentations at BrainHub AI Summit · October 1, 2027",
+  deadline: "September 1, 2027",
+  /** The one nomination link for the whole site. Until the direct form link is confirmed, it falls back to the official forms site. */
+  nominateUrl: contestGuide.formsUrl,
+  nominateLabel: "Nominate a student project",
   lead: "Steven Young · Blue Ridge Community College",
   highlights: [
     {
@@ -57,24 +63,17 @@ export const upcomingAwards = {
     },
     {
       label: "What",
-      text: "Completed projects (Nov 15, 2026–Aug 31, 2027) where AI played a substantive role—High School, Education & Community, or Innovation & Creation.",
+      text: "Completed projects (Nov 15, 2026 to Aug 31, 2027) where AI played a substantive role: High School, Education & Community, or Innovation & Creation.",
     },
     {
       label: "When",
       text: "Rolling submissions through September 1, 2027; winners notified September 24; showcase October 1, 2027.",
     },
   ],
-  note: "Draft guidelines (September 2026) are on the contest page. Official forms will post at brainhubsummit.com.",
+  note: "Submissions are accepted on a rolling basis through September 1, 2027, as a single PDF using the official submission form.",
   /** Packet / guidelines PDF or Drive link — empty when on-page guidelines suffice. */
   guideUrl: "",
   guideLabel: "Download guidelines",
-};
-
-export const pastAwardsIntro = {
-  eyebrow: "2026 faculty excellence awards",
-  title: "2026 A.I. Innovation in Education Award Winners",
-  description:
-    "The six 2026 AI Innovator in Education Award winners from the BrAIn Hub Educator Award—WNC educators using AI to strengthen student achievement, workforce readiness, and institutional practice.",
 };
 
 /**
@@ -91,7 +90,7 @@ const awardeesRaw: Awardee[] = [
     stance: "Think first, AI second",
     category: "Student Achievement",
     summary:
-      "A cross-disciplinary business simulation model that uses AI-powered scenarios to strengthen leadership, communication, and decision-making—while teaching students to evaluate, verify, and challenge AI-generated information.",
+      "A cross-disciplinary business simulation model that uses AI-powered scenarios to strengthen leadership, communication, and decision-making, while teaching students to evaluate, verify, and challenge AI-generated information.",
     focus: [
       "AI-powered leadership and decision simulations",
       "AI literacy woven through the curriculum",
@@ -112,7 +111,7 @@ const awardeesRaw: Awardee[] = [
     stance: "Governance before data",
     category: "Institutional Improvement",
     summary:
-      "Integrated Enrollment Intelligence: an AI-powered weekly admissions analysis workflow—WCU’s first recurring enrollment intelligence function, with six deliverables per cycle and formal IT Security and Legal review before any data was processed.",
+      "Integrated Enrollment Intelligence: an AI-powered weekly admissions analysis workflow. WCU’s first recurring enrollment intelligence function, with six deliverables per cycle and formal IT Security and Legal review before any data was processed.",
     focus: [
       "Weekly segment-level admissions analysis",
       "Six deliverables per cycle including dashboard and briefing",
@@ -133,7 +132,7 @@ const awardeesRaw: Awardee[] = [
     stance: "Prototype with purpose",
     category: "Student Achievement",
     summary:
-      "AI-Enabled Venture Creation: a scaffolded approach that turns management students into AI prototype builders at zero cost—teaching why and how to use AI strategically, with built-in ethical friction so students reason about AI, not only with it.",
+      "AI-Enabled Venture Creation: a scaffolded approach that turns management students into AI prototype builders at zero cost, teaching why and how to use AI strategically, with built-in ethical friction so students reason about AI, not only with it.",
     focus: [
       "Zero-cost AI prototyping for management students",
       "Six-stage arc for strategic AI use",
@@ -154,7 +153,7 @@ const awardeesRaw: Awardee[] = [
     stance: "Practice before the room",
     category: "Workforce Readiness",
     summary:
-      "Ethical Simulation-Based Workforce Training Model—using AI for virtual human simulations that prepare students for real-world client interactions, with guided reflection and instructor feedback across Western North Carolina and the Qualla Boundary.",
+      "Ethical Simulation-Based Workforce Training Model, using AI for virtual human simulations that prepare students for real-world client interactions, with guided reflection and instructor feedback across Western North Carolina and the Qualla Boundary.",
     focus: [
       "Virtual human simulations for client work",
       "Guided reflection and instructor feedback",
@@ -175,7 +174,7 @@ const awardeesRaw: Awardee[] = [
     stance: "Teach with and against AI",
     category: "Faculty excellence",
     summary:
-      "Teaching with and against AI: Ethical, Reflective, and Workforce-Aligned AI Pedagogy—helping students use AI tools critically while keeping ethical reflection and workforce readiness at the center of classroom practice.",
+      "Teaching with and against AI: Ethical, Reflective, and Workforce-Aligned AI Pedagogy. It helps students use AI tools critically while keeping ethical reflection and workforce readiness at the center of classroom practice.",
     focus: [
       "Ethical and reflective AI pedagogy",
       "Workforce-aligned classroom practice",
