@@ -144,10 +144,10 @@ const eventsRaw: EventItem[] = [
       {
         id: "scapin",
         time: "1:00 – 1:50 pm",
-        title: "Answers to Evidence: Assessment in the Age of AI",
-        blurb: "Rethinking assessment with AI",
+        title: "Answers to Evidence: Assessment in the Age of AI (cancelled)",
+        blurb: "Session cancelled",
         detail:
-          "Tim Scapin of Haywood Community College was planned to lead this session on assessment in the age of AI. He was unable to attend because he was sick.",
+          "Cancelled. Tim Scapin of Haywood Community College was sick and could not attend. The time went to a longer talk by Jonathan Wade.",
       },
       {
         id: "bring-together",
