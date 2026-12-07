@@ -6,7 +6,7 @@ import { withBase } from "../../lib/paths";
 
 const event = getEvent("november-2026")!;
 const cover = event.images[0];
-const highlightIds = ["issues-context", "sherlock", "scapin", "contest"];
+const highlightIds = ["issues-context", "sherlock", "lunch-conversations", "contest"];
 const highlights = highlightIds
   .map((id) => event.sessions?.find((s) => s.id === id))
   .filter((s): s is NonNullable<typeof s> => Boolean(s));
